@@ -96,6 +96,42 @@ TestigentAI is designed to become more efficient as its reviewed automation know
 
 This approach is intended to reduce unnecessary inference requests, token consumption and latency while maintaining reviewability and the original business expectations. It also complements validated source reuse during supported data-format changes.
 
+### Cache-first recovery flow
+
+```mermaid
+flowchart TD
+    A["Execute existing automation"] --> B{"Action succeeds?"}
+    B -->|Yes| Z["Continue test with original assertions"]
+    B -->|No| C{"Healing enabled and failure eligible?"}
+    C -->|No| X["Report failure with evidence"]
+    C -->|Yes| D{"Compatible approved recovery available?"}
+    D -->|Yes| E["Reuse approved cache - no LLM request"]
+    E --> F{"Recovery validated?"}
+    F -->|Yes| Z
+    F -->|No| G{"AI fallback enabled and configured?"}
+    D -->|No| G
+    G -->|No| X
+    G -->|Yes| H["AI-assisted recovery proposal"]
+    H --> I{"Recovery validated?"}
+    I -->|No| X
+    I -->|Yes| Z
+    I -->|Successful recovery| J["Stage learning for review"]
+    J --> K{"Human approval?"}
+    K -->|Approved| L["Store reusable approved knowledge"]
+    K -->|Rejected| M["Do not reuse"]
+    L -.->|Future compatible execution| D
+    classDef cache fill:#d1fae5,stroke:#0f766e,color:#134e4a
+    classDef ai fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef guard fill:#fef3c7,stroke:#b45309,color:#78350f
+    classDef fail fill:#fee2e2,stroke:#b91c1c,color:#7f1d1d
+    class E,L cache
+    class H ai
+    class C,D,F,G,I,K,J guard
+    class X,M fail
+```
+
+*Conceptual recovery and learning lifecycle, not proprietary implementation detail. Original business assertions remain authoritative. AI is a bounded fallback, not a mandatory dependency. Broader native healing acceptance remains ongoing.*
+
 In a separate controlled browser qualification using a simulated AI provider, approved recovery knowledge was reused successfully without additional model requests after approval. This demonstrates the potential of governed knowledge reuse; it is not a production-wide cost or performance benchmark.
 
 **Approved learning is not model fine-tuning.** The reviewed learning foundation can support future model adaptation, but cache reuse does not change model weights. No fine-tuned model or trained-model performance claim is made for the current baseline.
