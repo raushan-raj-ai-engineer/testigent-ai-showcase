@@ -1,63 +1,167 @@
+<div align="center">
+
 # TestigentAI
 
-**AI-powered test automation and quality engineering platform**
+### Trustworthy AI-powered test automation and quality engineering
 
-![Version](https://img.shields.io/badge/Version-v1.11.0-2563EB) ![Status](https://img.shields.io/badge/Status-Stable%20internal%20baseline-2D6A4F) ![Source](https://img.shields.io/badge/Product%20source-Private-475569)
+**From business requirements to reusable automation and evidence-driven quality decisions.**
 
-Developed by **Raushan Raj**. This public repository is a product showcase, not a distribution of the underlying implementation.
+![Version](https://img.shields.io/badge/Version-v1.11.0-2563EB?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Stable%20internal%20baseline-2D6A4F?style=flat-square)
+![Source](https://img.shields.io/badge/Product%20source-Private-475569?style=flat-square)
 
-## The problem
+[Capabilities](#product-capabilities) · [Workflow](#from-requirements-to-results) · [Engineering principles](#what-makes-testigentai-different) · [Validation](#validation-and-release-status) · [Request a demonstration](#product-demonstration)
 
-Creating and maintaining automation across evolving applications requires substantial engineering effort: understanding requirements, exploring application behavior, reusing framework components, managing test data and investigating failures. TestigentAI is designed to streamline this lifecycle while preserving human oversight and reliable execution.
+</div>
+
+---
+
+## Why TestigentAI?
+
+Software quality engineering is more than writing scripts. Teams must understand business requirements, design meaningful test coverage, reuse existing frameworks, manage test data, diagnose failures and maintain automation as applications evolve.
+
+Generative AI can accelerate that work. But an AI-generated test that passes is not necessarily a test that verifies the correct business outcome.
+
+**TestigentAI is designed to bridge that gap: combine AI-assisted decisions with deterministic execution, explicit assertions, evidence and human review.**
+
+The platform is designed for application-independent quality engineering, rather than a specific website or industry. It builds on familiar Playwright practices instead of requiring teams to abandon conventional automation.
 
 ## Product capabilities
 
-| Capability | Description |
+| Capability | Engineering value |
 | --- | --- |
-| Requirement-driven authoring | Turn reviewed Markdown requirements into test scenarios and automation proposals. |
-| Framework onboarding | Work with existing Playwright projects and support new project creation. |
-| Reusable automation | Reuse compatible fixtures, Page Objects and workflows. |
-| Data-driven testing | Generate editable datasets in Excel, CSV, JSON, XML, YAML and TypeScript. |
-| AI integration | Provider-independent generation and retrieval of relevant knowledge. |
-| Quality controls | Validate generated source and assertions before applying changes. |
-| Runtime data | Secure environment references and readiness checks. |
-| Execution and reporting | Run automation, collect results and inspect assertion and failure diagnostics. |
+| **Requirement-driven authoring** | Convert reviewed requirements into test scenarios and automation proposals; keep the intended business outcome visible. |
+| **Existing framework onboarding** | Work with existing Playwright projects or create a new project; reuse compatible fixtures, Page Objects and workflows. |
+| **Context-aware AI generation** | Use relevant requirements, reviewed application evidence and framework knowledge to ground generation. |
+| **Data-driven automation** | Generate separate editable datasets in Excel, CSV, JSON, XML, YAML and TypeScript alongside reusable test source. |
+| **Review-first automation** | Inspect generated files and validate source, test structure and assertions before applying changes. |
+| **Secure runtime test data** | Use environment references and runtime readiness checks rather than embedding credentials in generated source. |
+| **Intelligent source reuse** | Reuse compatible validated source during supported format changes to reduce unnecessary model calls. |
+| **Execution and diagnostics** | Run Playwright automation and inspect test outcomes, assertion mismatches and available execution evidence through reporting. |
+| **Provider-independent AI** | Separate the AI integration from the automation framework so generation is not architecturally tied to one LLM provider. |
 
-## Typical workflow
+## From requirements to results
 
 ```mermaid
-flowchart LR
-    A[Requirements] --> B[Review scenarios and application evidence]
-    B --> C[Generate automation preview]
-    C --> D[Review and apply]
-    D --> E[Configure runtime test data]
-    E --> F[Execute Playwright tests]
-    F --> G[Review results and diagnostics]
+flowchart TD
+    A["Business requirements"] --> B["Review scenarios and application evidence"]
+    B --> C["AI-assisted automation authoring"]
+    C --> D{"Review and validate"}
+    D -->|Revise| C
+    D -->|Approve| E["Reusable test source and editable datasets"]
+    E --> F["Runtime test data readiness"]
+    F --> G["Playwright execution"]
+    G --> H["Results, assertions and failure diagnostics"]
+    H --> I["Engineering review and improvement"]
 ```
+
+The user remains in control of what gets generated, reviewed, applied and executed. AI assists the lifecycle; Playwright performs the actual browser execution and assertions.
+
+## What makes TestigentAI different
+
+### 1. AI is a capability, not a dependency for every action
+
+Use AI when contextual understanding or generation adds value. Prefer existing framework components, validated knowledge and deterministic rules when they can solve the problem reliably.
+
+The goal is to reduce unnecessary AI calls and automation duplication without compromising coverage or maintainability.
+
+### 2. A passing test is not the same as a valid test
+
+Consider a login test that fails because the application remains on the login page instead of navigating to the expected destination.
+
+An intelligent platform should help engineers distinguish between incorrect runtime data, an automation defect and an application regression. It should not simply change the URL assertion to match the observed result.
+
+**The expected business behaviour must remain the source of truth.**
+
+### 3. Self-healing must be governed
+
+Recovering from a changed locator can be useful. Silently weakening a business assertion is not.
+
+Controlled self-healing, auditable decisions and preservation of test intent are core design principles. The broader native healing integration remains an area of ongoing acceptance and improvement.
+
+### 4. Enterprise automation must be maintainable
+
+Generated automation should follow the existing project's conventions, reuse compatible components and remain reviewable by engineers. Security, test data separation, repeatable execution and meaningful reporting are part of the design, not afterthoughts.
+
+## Practical example: validating an end-to-end shopping cart workflow
+
+The following is a sanitized demonstration of how the platform can be used. It does not expose proprietary product code.
+
+| Step | Expected behaviour |
+| --- | --- |
+| Authenticate using approved runtime data | The inventory page is displayed. |
+| Add an item to the cart | The cart count reflects the added item. |
+| Open the cart | The selected item is visible. |
+| Remove the item | The item is no longer present. |
+
+A generated automation proposal can reuse an existing login workflow and keep credentials as environment references. Editable test data and explicit business assertions remain separate concerns.
+
+This example demonstrates a general requirement-to-test workflow; the platform is not hardcoded to the demonstration application.
+
+## Designed for quality engineering teams
+
+| Audience | Potential use |
+| --- | --- |
+| Test automation engineers and SDETs | Accelerate test authoring, reuse frameworks and maintain data-driven suites. |
+| Test automation architects | Establish consistent generation, validation and framework engineering practices. |
+| QA leads and engineering managers | Improve the visibility of test intent, execution outcomes and failure evidence. |
+| AI quality engineers | Explore the relationship between LLM-assisted decisions, validation and deterministic execution. |
 
 ## Technology overview
 
-The platform combines Python-based intelligence services, TypeScript and Playwright automation, LLM integration, RAG and PostgreSQL/pgvector. It follows a modular design with review and validation boundaries between generation and execution.
-
-## Validation and current status
-
-**v1.11.0 — stable internal baseline (December 2026).**
-
-| Validation | Observed result |
+| Layer | Technology and approach |
 | --- | --- |
-| Source guard and encoder suite | 176 passed |
-| Product regression suite | 234 passed, 1 skipped |
-| Total across these two suites | 410 passing checks |
-| Separate live SauceDemo regression | 5 passed, 0 failed |
+| Automation | TypeScript, Playwright, reusable Page Objects and workflows |
+| Intelligence | Python, LLM integration, retrieval-augmented generation (RAG) |
+| Knowledge and reporting | PostgreSQL, pgvector and execution diagnostics |
+| Quality controls | Structured generation, source validation, explicit assertions and review |
+| Runtime | Secure test data references, configurable execution and reporting |
 
-The five-test demo exercised connectivity, successful authentication, two negative authentication cases and a complete shopping-cart workflow. Runtime credentials were configured for that run. The data-driven generation workflow has been demonstrated live; initial-request reliability and broader application, provider, operating-system and CI/CD acceptance require further validation. This internal baseline is not a certified commercial release.
+This is a high-level public overview. Proprietary implementation details, internal prompts, source code and private configuration are intentionally excluded.
+
+## Validation and release status
+
+**Current internal baseline: v1.11.0 — December 2026**
+
+| Validation evidence | Observed result |
+| --- | ---: |
+| Source guard and encoder regression | 176 passed |
+| Product regression | 234 passed, 1 skipped |
+| Combined passing checks across both suites | **410** |
+| Separate live SauceDemo regression | **5 passed, 0 failed** |
+
+The live demonstration covered connectivity, positive and negative authentication, and a complete shopping cart workflow. Correct runtime credentials were configured for that execution.
+
+Single-row JSON generation and execution have been demonstrated. The six editable data formats are covered by automated validation; full live acceptance across formats, providers, operating systems and applications is not yet established. First-attempt generation reliability and complete runtime UI, CI/CD and native healing acceptance remain areas for further work.
+
+**v1.11.0 is a stable internal development baseline, not a certified commercial release.** The figures above are recorded validation results, not performance or coverage guarantees for customer applications.
 
 ## Product demonstration
 
-A screen-sharing demonstration is available on request. Future public demo recordings and sanitized screenshots will be added here after review.
+A live screen-sharing demonstration can cover:
+
+1. Onboard an existing Playwright framework.
+2. Review requirements and generate test scenarios.
+3. Preview reusable automation and editable test data.
+4. Review and apply approved source.
+5. Execute tests and inspect the reporting experience.
+
+Sanitized screenshots and a recorded demonstration can be added here when available.
+
+For technical discussions, interviews or product evaluation inquiries, connect with [Raushan Raj on LinkedIn](https://www.linkedin.com/in/raushan-raj-ai-engineer/) or explore the [engineering portfolio](https://github.com/raushan-raj-ai-engineer).
 
 ## Availability and intellectual property
 
-This repository contains public-facing descriptive material only. The TestigentAI product implementation is maintained privately. It does not provide an installation package, access to private repositories, production service or license to the proprietary implementation.
+TestigentAI is a privately maintained product developed by **Raushan Raj**. This repository is a public-facing product showcase only, not an installation package, hosted service or open-source distribution of the product.
 
-For interviews, technical discussions, or evaluation inquiries, visit [Raushan Raj’s GitHub profile](https://github.com/raushan-raj-ai-engineer).
+No proprietary source code, private repository access, credentials or customer information is provided here. No license to the proprietary implementation is granted by this showcase.
+
+---
+
+<div align="center">
+
+**AI should improve our confidence in automation, not merely increase the number of passing tests.**
+
+[Professional portfolio](https://github.com/raushan-raj-ai-engineer) · [Connect on LinkedIn](https://www.linkedin.com/in/raushan-raj-ai-engineer/)
+
+</div>
