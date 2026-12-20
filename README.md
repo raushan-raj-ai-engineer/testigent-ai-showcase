@@ -42,13 +42,34 @@ If playback is unavailable in your browser, use the [MP4 file](https://github.co
 
 ## Why TestigentAI?
 
-Software quality engineering is more than writing scripts. Teams must understand business requirements, design meaningful test coverage, reuse existing frameworks, manage test data, diagnose failures and maintain automation as applications evolve.
+**The next evolution of test automation is not more AI calls. It is better engineering decisions with less repeated AI intervention.**
 
-Generative AI can accelerate that work. But an AI-generated test that passes is not necessarily a test that verifies the correct business outcome.
+Traditional automation demands continuous effort to translate requirements into tests, maintain frameworks as applications evolve, manage test data and investigate failures. Generative AI can accelerate these activities, but introducing AI without engineering safeguards creates new challenges: repeated inference costs, inconsistent outputs, unnecessary framework duplication and the risk of hiding real application defects.
 
-**TestigentAI is designed to bridge that gap: combine AI-assisted decisions with deterministic execution, explicit assertions, evidence and human review.**
+TestigentAI is designed to address both sides of this problem: accelerate quality engineering while preserving the reliability, maintainability and business intent of conventional automation.
 
-The platform is designed for application-independent quality engineering, rather than a specific website or industry. It builds on familiar Playwright practices instead of requiring teams to abandon conventional automation.
+| Engineering challenge | TestigentAI's approach |
+| --- | --- |
+| Repeated manual test authoring | Requirement-driven, context-aware generation grounded in reviewed application and framework knowledge. |
+| Maintaining existing automation investments | Onboard Playwright frameworks, reuse compatible components and generate reviewable, maintainable tests. |
+| Repeated AI requests for known problems | Prefer deterministic automation and compatible approved recovery knowledge; use AI as a bounded fallback when enabled and needed. |
+| Automation knowledge lost between executions | Capture validated recovery knowledge for human review and approved reuse, building a governed learning foundation over time. |
+| Self-healing that could hide defects | Validate eligible recovery actions without silently weakening business assertions; report unresolved failures with evidence. |
+| Operational cost and latency | Reduce avoidable inference through approved knowledge and validated source reuse; actual savings depend on workload and cache effectiveness. |
+| AI vendor dependency | Provider-independent integration with configurable AI usage rather than a mandatory model call for every action. |
+| Difficult release decisions | Deterministic Playwright execution, explicit assertions and evidence-driven reporting for engineering review. |
+
+### Learn once, validate, approve and reuse
+
+Rather than treating every recurring automation problem as a new AI task, TestigentAI is designed to benefit from previously validated and approved knowledge. A compatible cached recovery can avoid another LLM request while preserving the original test intent. This behavior has been demonstrated in a controlled browser qualification with a simulated AI provider; broader native healing acceptance remains ongoing.
+
+This is application-level learning, not model-weight fine-tuning. It establishes a foundation for future model adaptation without making retraining a prerequisite for effective automation.
+
+The platform is application-independent and builds on familiar Playwright practices, combining AI-assisted authoring, governed learning, secure test data, reusable frameworks and deterministic execution in a review-first workflow.
+
+**Generate intelligently. Execute deterministically. Learn responsibly. Reuse confidently.**
+
+[Explore the cache-first recovery and approved learning lifecycle](#cache-first-recovery-flow).
 
 ## Product capabilities
 
