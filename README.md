@@ -61,6 +61,7 @@ The platform is designed for application-independent quality engineering, rather
 | **Review-first automation** | Inspect generated files and validate source, test structure and assertions before applying changes. |
 | **Secure runtime test data** | Use environment references and runtime readiness checks rather than embedding credentials in generated source. |
 | **Intelligent source reuse** | Reuse compatible validated source during supported format changes to reduce unnecessary model calls. |
+| **Approved learning and knowledge reuse** | Reuse reviewed, compatible automation recovery knowledge across executions, reducing repeated LLM requests while preserving test intent. |
 | **Execution and diagnostics** | Run Playwright automation and inspect test outcomes, assertion mismatches and available execution evidence through reporting. |
 | **Provider-independent AI** | Separate the AI integration from the automation framework so generation is not architecturally tied to one LLM provider. |
 
@@ -88,6 +89,16 @@ The user remains in control of what gets generated, reviewed, applied and execut
 Use AI when contextual understanding or generation adds value. Prefer existing framework components, validated knowledge and deterministic rules when they can solve the problem reliably.
 
 The goal is to reduce unnecessary AI calls and automation duplication without compromising coverage or maintainability.
+
+### AI efficiency: approved learning and knowledge reuse
+
+TestigentAI is designed to become more efficient as its reviewed automation knowledge grows. Previously validated and approved knowledge can be reused for compatible scenarios instead of repeatedly asking a language model to solve the same problem.
+
+This approach is intended to reduce unnecessary inference requests, token consumption and latency while maintaining reviewability and the original business expectations. It also complements validated source reuse during supported data-format changes.
+
+In a separate controlled browser qualification using a simulated AI provider, approved recovery knowledge was reused successfully without additional model requests after approval. This demonstrates the potential of governed knowledge reuse; it is not a production-wide cost or performance benchmark.
+
+**Approved learning is not model fine-tuning.** The reviewed learning foundation can support future model adaptation, but cache reuse does not change model weights. No fine-tuned model or trained-model performance claim is made for the current baseline.
 
 ### 2. A passing test is not the same as a valid test
 
