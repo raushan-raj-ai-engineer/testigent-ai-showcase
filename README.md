@@ -18,9 +18,9 @@
 
 ## Product walkthrough
 
-[![Watch the walkthrough](https://img.shields.io/badge/Watch%20Product%20Demo-1%3A39-2563EB?style=for-the-badge&logo=github&logoColor=white)](https://github.com/raushan-raj-ai-engineer/testigent-ai-showcase/blob/main/TestigentAI_Product_Walkthrough.mp4)
+**Watch the 99-second TestigentAI walkthrough** — actual product footage with chapter captions, edited for public viewing.
 
-**[Watch the 99-second TestigentAI walkthrough](https://github.com/raushan-raj-ai-engineer/testigent-ai-showcase/blob/main/TestigentAI_Product_Walkthrough.mp4)** — actual product footage with chapter captions, edited for public viewing.
+https://github.com/user-attachments/assets/30f39e1b-1367-46c1-89cb-a1f01a1d14e2
 
 | Time | What's demonstrated |
 | --- | --- |
