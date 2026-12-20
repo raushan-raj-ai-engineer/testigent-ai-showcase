@@ -10,9 +10,33 @@
 ![Status](https://img.shields.io/badge/Status-Stable%20internal%20baseline-2D6A4F?style=flat-square)
 ![Source](https://img.shields.io/badge/Product%20source-Private-475569?style=flat-square)
 
-[Capabilities](#product-capabilities) · [Workflow](#from-requirements-to-results) · [Engineering principles](#what-makes-testigentai-different) · [Validation](#validation-and-release-status) · [Request a demonstration](#product-demonstration)
+[Watch the demo](#product-walkthrough) · [Capabilities](#product-capabilities) · [Workflow](#from-requirements-to-results) · [Engineering principles](#what-makes-testigentai-different) · [Validation](#validation-and-release-status) · [Request a demonstration](#product-demonstration)
 
 </div>
+
+---
+
+## Product walkthrough
+
+[![Watch the walkthrough](https://img.shields.io/badge/Watch%20Product%20Demo-1%3A39-2563EB?style=for-the-badge&logo=github&logoColor=white)](https://github.com/raushan-raj-ai-engineer/testigent-ai-showcase/blob/main/TestigentAI_Product_Walkthrough.mp4)
+
+**[Watch the 99-second TestigentAI walkthrough](https://github.com/raushan-raj-ai-engineer/testigent-ai-showcase/blob/main/TestigentAI_Product_Walkthrough.mp4)** — actual product footage with chapter captions, edited for public viewing.
+
+| Time | What's demonstrated |
+| --- | --- |
+| 0:05 | Unified quality dashboard |
+| 0:17 | Requirement-driven authoring |
+| 0:27 | Reviewed test execution |
+| 0:40 | Execution outcomes |
+| 0:53 | Step-level evidence |
+| 1:05 | Assertion diagnostics |
+| 1:14 | Intelligent failure analysis |
+
+The demonstration deliberately includes an assertion failure and its investigation. A trustworthy automation platform should help engineers understand failures without silently changing expected business behaviour.
+
+*Full HD MP4 · Silent, captioned demonstration · Recorded December 18, 2026, before the v1.11.0 checkpoint. This footage demonstrates earlier product capabilities, not complete acceptance of the latest baseline.*
+
+If playback is unavailable in your browser, use the [MP4 file](https://github.com/raushan-raj-ai-engineer/testigent-ai-showcase/blob/main/TestigentAI_Product_Walkthrough.mp4) to download and watch locally.
 
 ---
 
@@ -146,7 +170,7 @@ A live screen-sharing demonstration can cover:
 4. Review and apply approved source.
 5. Execute tests and inspect the reporting experience.
 
-Sanitized screenshots and a recorded demonstration can be added here when available.
+For a quick overview, [watch the recorded product walkthrough](#product-walkthrough) above. A more detailed live demonstration is available on request.
 
 For technical discussions, interviews or product evaluation inquiries, connect with [Raushan Raj on LinkedIn](https://www.linkedin.com/in/raushan-raj-ai-engineer/) or explore the [engineering portfolio](https://github.com/raushan-raj-ai-engineer).
 
